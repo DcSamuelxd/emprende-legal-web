@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- Navbar -->
   <header class="navbar">
@@ -23,11 +24,12 @@
           <span>ASESORÍA EN FORMALIZACIÓN</span>
         </div>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks">
         <a href="#servicios">Servicios</a>
         <a href="#paquetes">Paquetes</a>
         <a href="#flujo">Cómo funciona</a>
+        <a href="#equipo">Equipo</a>
         <a href="#informe">Informe</a>
         <a href="https://wa.me/51975631515?text=Hola%20EMPRENDE%20LEGAL%2C%20deseo%20informaci%C3%B3n%20sobre%20formalizaci%C3%B3n." target="_blank" rel="noopener" class="btn btn-wa" style="padding:10px 18px;">WhatsApp</a>
       </nav>
@@ -37,7 +39,7 @@
   <!-- Hero -->
   <section class="hero" id="inicio">
     <div class="container hero-grid">
-      <div>
+      <div class="reveal visible">
         <span class="badge">Atención presencial y virtual · Perú</span>
         <h1>Formaliza tu negocio con asesoría clara y accesible</h1>
         <p class="slogan">“Formaliza tu negocio, protege tu futuro y emprende con seguridad.”</p>
@@ -46,8 +48,13 @@
           <a href="https://wa.me/51975631515?text=Hola%20EMPRENDE%20LEGAL%2C%20deseo%20asesor%C3%ADa%20para%20formalizar%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-wa">Consultar por WhatsApp</a>
           <a href="#paquetes" class="btn btn-outline">Ver paquetes desde S/ 40</a>
         </div>
+        <div class="hero-stats">
+          <div class="stat"><strong data-count="6">6</strong><span>Servicios clave</span></div>
+          <div class="stat"><strong data-count="4">4</strong><span>Paquetes comerciales</span></div>
+          <div class="stat"><strong>S/ <span data-count="40">40</span></strong><span>Desde inversión inicial</span></div>
+        </div>
       </div>
-      <div class="hero-card">
+      <div class="hero-card reveal visible">
         <h3>¿Por qué elegir EMPRENDE LEGAL?</h3>
         <ul>
           <li>Atención presencial y virtual</li>
@@ -63,39 +70,39 @@
   <!-- 6 Servicios -->
   <section id="servicios">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">Nuestros Servicios</span>
         <h2>6 soluciones para formalizar tu emprendimiento</h2>
         <p>Te acompañamos en cada paso legal, tributario y municipal para que operes con tranquilidad.</p>
       </div>
       <div class="grid-3">
-        <article class="card">
-          <div class="icon-box">📄</div>
+        <article class="card reveal">
+          <div class="icon-box"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
           <h3>6.1. Asesoría para obtener el RUC</h3>
           <p>Orientación sobre los requisitos y procedimientos de inscripción ante la SUNAT, obtención de Clave SOL y actualización de datos.</p>
         </article>
-        <article class="card">
-          <div class="icon-box">🏢</div>
+        <article class="card reveal">
+          <div class="icon-box"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/></svg></div>
           <h3>6.2. Formalización y constitución</h3>
           <p>Orientación para elegir entre persona natural con negocio y persona jurídica, así como procedimientos de constitución e inscripción registral.</p>
         </article>
-        <article class="card">
-          <div class="icon-box">🏛️</div>
+        <article class="card reveal">
+          <div class="icon-box"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
           <h3>6.3. Licencias municipales</h3>
           <p>Información y acompañamiento para tramitar licencias de funcionamiento, verificar zonificación y conocer las condiciones de seguridad exigibles.</p>
         </article>
-        <article class="card">
-          <div class="icon-box">📊</div>
+        <article class="card reveal">
+          <div class="icon-box"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
           <h3>6.4. Orientación tributaria básica</h3>
           <p>Información sobre el Nuevo RUS, Régimen Especial, Régimen MYPE Tributario y Régimen General, de acuerdo con las características del negocio.</p>
         </article>
-        <article class="card">
-          <div class="icon-box">🛡️</div>
+        <article class="card reveal">
+          <div class="icon-box"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
           <h3>6.5. Permisos especiales</h3>
           <p>Identificación de autorizaciones adicionales que podrían necesitar los negocios, por ejemplo, en actividades de alimentos, salud, educación o transporte.</p>
         </article>
-        <article class="card">
-          <div class="icon-box">✅</div>
+        <article class="card reveal">
+          <div class="icon-box"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
           <h3>6.6. Seguimiento administrativo</h3>
           <p>Acompañamiento para revisar el avance de los trámites, organizar documentos y recordar las obligaciones administrativas correspondientes.</p>
         </article>
@@ -103,16 +110,39 @@
     </div>
   </section>
 
-  <!-- 4 Paquetes Comerciales -->
+  <!-- 4 Paquetes Comerciales + Recomendador Interactivo -->
   <section id="paquetes" class="bg-surface">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">Paquetes Comerciales</span>
         <h2>Elige el plan ideal para tu negocio</h2>
         <p>Precios accesibles y transparentes diseñados para pequeños emprendedores.</p>
       </div>
+
+      <!-- Mini-diagnóstico interactivo -->
+      <div class="recommender reveal">
+        <div>
+          <span class="eyebrow" style="color:var(--gold); font-weight:800; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase;">Asistente Rápido</span>
+          <h3 style="font-size:1.45rem; margin:6px 0 8px;">¿Qué paquete necesito?</h3>
+          <p style="color:var(--muted); font-size:0.93rem;">Selecciona tu situación actual y te recomendamos el plan exacto:</p>
+          <div class="rec-options" id="recOptions">
+            <button type="button" class="rec-btn active" data-pkg="0">1. Recién empiezo y no sé qué trámites necesito</button>
+            <button type="button" class="rec-btn" data-pkg="1">2. Necesito sacar mi RUC y elegir régimen tributario</button>
+            <button type="button" class="rec-btn" data-pkg="2">3. Ya tengo RUC y necesito licencia municipal</button>
+            <button type="button" class="rec-btn" data-pkg="3">4. Quiero acompañamiento completo de inicio a fin</button>
+          </div>
+        </div>
+        <div class="rec-result" id="recResult">
+          <span class="rec-tag">Paquete Recomendado</span>
+          <h3 id="recTitle">Emprendedor básico</h3>
+          <div class="rec-price" id="recPrice">S/ 40</div>
+          <p id="recDesc">Diagnóstico y orientación inicial para identificar la ruta de formalización de tu negocio.</p>
+          <a id="recWa" href="https://wa.me/51975631515?text=Hola%20EMPRENDE%20LEGAL%2C%20me%20interesa%20el%20paquete%20Emprendedor%20b%C3%A1sico%20(S%2F%2040)." target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;">Solicitar este paquete por WhatsApp</a>
+        </div>
+      </div>
+
       <div class="grid-4">
-        <div class="pkg">
+        <div class="pkg reveal">
           <div>
             <div class="pkg-name">Emprendedor básico</div>
             <div class="pkg-price">S/ 40</div>
@@ -120,7 +150,7 @@
           </div>
           <a href="https://wa.me/51975631515?text=Hola%20EMPRENDE%20LEGAL%2C%20me%20interesa%20el%20paquete%20Emprendedor%20b%C3%A1sico%20(S%2F%2040)." target="_blank" rel="noopener" class="btn btn-navy-outline">Solicitar por WhatsApp</a>
         </div>
-        <div class="pkg">
+        <div class="pkg reveal">
           <div>
             <div class="pkg-name">Emprendedor formal</div>
             <div class="pkg-price">S/ 90</div>
@@ -128,7 +158,7 @@
           </div>
           <a href="https://wa.me/51975631515?text=Hola%20EMPRENDE%20LEGAL%2C%20me%20interesa%20el%20paquete%20Emprendedor%20formal%20(S%2F%2090)." target="_blank" rel="noopener" class="btn btn-navy-outline">Solicitar por WhatsApp</a>
         </div>
-        <div class="pkg">
+        <div class="pkg reveal">
           <div>
             <div class="pkg-name">Negocio autorizado</div>
             <div class="pkg-price">S/ 120</div>
@@ -136,7 +166,7 @@
           </div>
           <a href="https://wa.me/51975631515?text=Hola%20EMPRENDE%20LEGAL%2C%20me%20interesa%20el%20paquete%20Negocio%20autorizado%20(S%2F%20120)." target="_blank" rel="noopener" class="btn btn-navy-outline">Solicitar por WhatsApp</a>
         </div>
-        <div class="pkg featured">
+        <div class="pkg featured reveal">
           <span class="pkg-badge">Más completo</span>
           <div>
             <div class="pkg-name">Formalización integral</div>
@@ -146,51 +176,78 @@
           <a href="https://wa.me/51975631515?text=Hola%20EMPRENDE%20LEGAL%2C%20me%20interesa%20el%20paquete%20Formalizaci%C3%B3n%20integral%20(S%2F%20200)." target="_blank" rel="noopener" class="btn btn-gold">Solicitar por WhatsApp</a>
         </div>
       </div>
-      <div class="disclaimer">
+      <div class="disclaimer reveal">
         Los precios son referenciales y deberán ajustarse al mercado, la complejidad del servicio y los costos reales. No incluyen tasas municipales, notariales, registrales ni otros pagos a entidades públicas o privadas.
       </div>
     </div>
   </section>
 
-  <!-- Flujo de Atención (6 pasos) -->
+  <!-- Flujo de Atención (6 pasos interactivos) -->
   <section id="flujo">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">Proceso de Atención</span>
         <h2>¿Cómo trabajamos contigo en 6 pasos?</h2>
-        <p>Un procedimiento organizado para atenderte de manera rápida, clara y eficiente.</p>
+        <p>Haz clic en cada etapa para explorar nuestro procedimiento organizado de atención.</p>
       </div>
-      <div class="flow-grid">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>Primer contacto</h3>
-          <p>El cliente se comunica mediante WhatsApp, redes sociales o atención presencial.</p>
+      <div class="flow-grid" id="flowGrid">
+        <div class="step active reveal"><div class="step-num">1</div><h3>Primer contacto</h3><p>El cliente se comunica mediante WhatsApp, redes sociales o atención presencial.</p></div>
+        <div class="step reveal"><div class="step-num">2</div><h3>Diagnóstico del negocio</h3><p>Se identifica la actividad económica, ubicación, situación actual y necesidades del emprendedor.</p></div>
+        <div class="step reveal"><div class="step-num">3</div><h3>Evaluación de requisitos</h3><p>Se determinan los trámites, permisos y obligaciones que corresponden al negocio.</p></div>
+        <div class="step reveal"><div class="step-num">4</div><h3>Propuesta de servicio</h3><p>Se informa al cliente sobre los procedimientos, costos, plazos estimados y honorarios.</p></div>
+        <div class="step reveal"><div class="step-num">5</div><h3>Asesoría y acompañamiento</h3><p>Se orienta al cliente y se le apoya en la preparación y presentación de documentos, según el servicio contratado.</p></div>
+        <div class="step reveal"><div class="step-num">6</div><h3>Seguimiento y entrega</h3><p>Se revisa el avance y se entrega un informe de los trámites realizados y las obligaciones pendientes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Acordeón -->
+  <section class="bg-surface" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Preguntas Frecuentes</span>
+        <h2>Resolvemos tus dudas antes de empezar</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">¿La atención es presencial o virtual?
+            <svg fill="none" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">Ofrecemos ambas modalidades: atención presencial y virtual mediante WhatsApp y canales digitales para atender emprendedores de distintos distritos.</div>
         </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>Diagnóstico del negocio</h3>
-          <p>Se identifica la actividad económica, ubicación, situación actual y necesidades del emprendedor.</p>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">¿Los precios incluyen tasas municipales o notariales?
+            <svg fill="none" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">No. Los precios de nuestros paquetes corresponden al servicio de asesoría y acompañamiento; las tasas municipales, notariales o registrales se abonan directamente a las entidades correspondientes.</div>
         </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>Evaluación de requisitos</h3>
-          <p>Se determinan los trámites, permisos y obligaciones que corresponden al negocio.</p>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">¿EMPRENDE LEGAL garantiza la aprobación de licencias?
+            <svg fill="none" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">Brindamos orientación, preparación y acompañamiento administrativo basado en fuentes oficiales; el otorgamiento final de licencias o permisos corresponde a las autoridades competentes.</div>
         </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <h3>Propuesta de servicio</h3>
-          <p>Se informa al cliente sobre los procedimientos, costos, plazos estimados y honorarios.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">5</div>
-          <h3>Asesoría y acompañamiento</h3>
-          <p>Se orienta al cliente y se le apoya en la preparación y presentación de documentos, según el servicio contratado.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">6</div>
-          <h3>Seguimiento y entrega</h3>
-          <p>Se revisa el avance y se entrega un informe de los trámites realizados y las obligaciones pendientes.</p>
-        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipo Emprendedor (UCV) -->
+  <section id="equipo">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Equipo Emprendedor</span>
+        <h2>Integrantes del Proyecto</h2>
+        <p>Estudiantes de Derecho comprometidos con impulsar la formalización de pequeños negocios en el Perú.</p>
+      </div>
+      <div class="team-grid">
+        <div class="member-card reveal"><div class="avatar">AY</div><h3>Arellano Rosales Yovana</h3><span>Integrante</span></div>
+        <div class="member-card reveal"><div class="avatar">DR</div><h3>Donayre Chávez Richard Walter</h3><span>Integrante</span></div>
+        <div class="member-card reveal"><div class="avatar">NA</div><h3>Nadia Laura Antezana Chung</h3><span>Integrante</span></div>
+        <div class="member-card reveal"><div class="avatar">PP</div><h3>Puma Gutiérrez Pedro Michel</h3><span>Integrante</span></div>
+        <div class="member-card reveal"><div class="avatar">SL</div><h3>Sánchez Camacho Luis Enrique</h3><span>Integrante</span></div>
+      </div>
+      <div class="ucv-banner reveal">
+        <strong>Universidad César Vallejo</strong> · Facultad de Derecho y Ciencias Políticas · Curso: <strong>Derecho Administrativo</strong> (Ciclo V, Sede Ate, 2026) · Docente: <strong>Ronald Arnaldo Guarniz Castillo</strong>
       </div>
     </div>
   </section>
@@ -198,9 +255,9 @@
   <!-- Informe Digital -->
   <section id="informe" class="bg-surface">
     <div class="container">
-      <div class="report-banner">
+      <div class="report-banner reveal">
         <div>
-          <h2>Informe Ejecutivo del Proyecto</h2>
+          <h2>Informe Académico del Proyecto (APA 7)</h2>
           <p>Descarga o consulta el documento completo de investigación de EMPRENDE LEGAL con las 22 secciones, estudio de mercado, plan financiero y análisis FODA.</p>
         </div>
         <a href="assets/informe_emprende_legal.pdf" target="_blank" rel="noopener" class="btn btn-gold">Descargar Informe PDF</a>
@@ -218,13 +275,13 @@
         </div>
         <div>
           <h4>Contacto Directo</h4>
-          <p>WhatsApp: <a href="https://wa.me/51975631515" target="_blank" rel="noopener">+51 975 631 515</a></p>
+          <p><a href="https://wa.me/51975631515" target="_blank" rel="noopener">WhatsApp: +51 975 631 515</a></p>
           <p>Modalidad: Presencial y Virtual</p>
         </div>
         <div>
           <h4>Redes Sociales</h4>
-          <p><a href="https://instagram.com/emprendelegal.pe" target="_blank" rel="noopener">Instagram: @emprendelegal.pe</a></p>
-          <p><a href="https://facebook.com/emprendelegal.pe" target="_blank" rel="noopener">Facebook: Emprende Legal</a></p>
+          <p><a href="https://www.instagram.com/emprendelegal.pe?gwpx=YjVuZDd6andqaHk%3D&utm_source=qr" target="_blank" rel="noopener">Instagram: @emprendelegal.pe</a></p>
+          <p><a href="https://www.facebook.com/share/1KFsC2Td2e/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook: Emprende Legal</a></p>
         </div>
       </div>
       <div class="footer-bottom">
@@ -235,7 +292,7 @@
 
   <!-- Floating WhatsApp -->
   <a href="https://wa.me/51975631515?text=Hola%20EMPRENDE%20LEGAL%2C%20deseo%20informaci%C3%B3n." target="_blank" rel="noopener" class="wa-float" aria-label="Contactar por WhatsApp">
-    💬 WhatsApp
+    WhatsApp
   </a>
 
   <script src="script.js"></script>
