@@ -190,11 +190,27 @@
 
     /* Panel 4 */
     .p4-wrap { color: #FFFFFF; }
-    .p4-wrap h2 { font-family: 'Playfair Display', serif; font-size: 16pt; color: #FFFFFF; margin-bottom: 4mm; }
-    .srv-list { display: grid; gap: 3.2mm; }
+    .p4-wrap h2 { font-family: 'Playfair Display', serif; font-size: 16pt; color: #FFFFFF; margin-bottom: 3.5mm; }
+    .srv-list { display: grid; gap: 2.5mm; }
     .srv-item { border-left: 2px solid var(--gold); padding-left: 3mm; }
-    .srv-item strong { display: block; font-size: 8.3pt; color: var(--gold-light); margin-bottom: 0.5mm; }
-    .srv-item span { font-size: 7.4pt; color: #E2E8F0; line-height: 1.35; display: block; }
+    .srv-item strong { display: block; font-size: 8.1pt; color: var(--gold-light); margin-bottom: 0.4mm; }
+    .srv-item span { font-size: 7.2pt; color: #E2E8F0; line-height: 1.3; display: block; }
+
+    .p4-photo-card {
+      position: relative; height: 32mm; border-radius: 8px; overflow: hidden;
+      border: 1.5px solid var(--gold); margin: 3.5mm 0 3mm;
+    }
+    .p4-photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .p4-photo-cap {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(7,22,41,0.9) 0%, rgba(15,42,74,0.2) 100%);
+      display: flex; align-items: flex-end; padding: 2.5mm 3mm;
+      font-size: 7.2pt; font-weight: 700; color: var(--gold-light);
+    }
+    .p4-benefits { font-size: 7.2pt; color: #E2E8F0; line-height: 1.4; }
+    .p4-benefits strong { display: block; color: var(--gold-light); font-size: 7.8pt; margin-bottom: 1mm; }
+    .p4-foot { display: flex; align-items: center; gap: 2.5mm; font-size: 7pt; color: #CBD5E1; margin-top: 2mm; }
+    .p4-foot img { height: 7.5mm; width: auto; }
 
     /* Panel 5 */
     .p5-icons { display: flex; justify-content: center; gap: 4mm; margin-bottom: 4mm; }
@@ -219,7 +235,15 @@
       font-weight: 700; font-size: 9.5pt; padding: 0.5mm 2.5mm; border-radius: 6px;
     }
     .pkg-card p { font-size: 7.2pt; color: var(--muted); line-height: 1.32; }
-    .p5-note { font-size: 6.5pt; color: var(--muted); font-style: italic; line-height: 1.3; text-align: center; }
+    .p5-note { font-size: 6.4pt; color: var(--muted); font-style: italic; line-height: 1.3; text-align: center; }
+    .p5-features { display: grid; gap: 3mm; margin-top: 4mm; }
+    .p5-feat { display: flex; align-items: center; gap: 3mm; }
+    .p5-thumb {
+      width: 14mm; height: 14mm; border-radius: 8px; object-fit: cover; flex-shrink: 0;
+      border: 1.5px solid var(--gold); box-shadow: 0 3px 8px rgba(15,42,74,0.12);
+    }
+    .p5-feat strong { display: block; font-size: 7.8pt; color: var(--navy); margin-bottom: 0.4mm; }
+    .p5-feat span { display: block; font-size: 6.9pt; color: var(--muted); line-height: 1.3; }
 
     /* Panel 6 */
     .p6-head h2 { font-family: 'Playfair Display', serif; font-size: 15pt; color: #FFFFFF; margin-bottom: 4mm; }
@@ -232,9 +256,16 @@
     .st-row strong { display: block; font-size: 8.2pt; color: #FFFFFF; }
     .st-row span { font-size: 7.2pt; color: #CBD5E1; line-height: 1.32; display: block; }
 
-    .p6-bottom { text-align: right; padding-top: 4mm; }
-    .p6-bottom .brand-end { font-family: 'Playfair Display', serif; font-size: 12pt; font-weight: 700; color: var(--navy); }
-    .p6-bottom .year-end { font-family: 'Playfair Display', serif; font-size: 19pt; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 2.5mm; }
+    .p6-channels {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(201,151,62,0.45);
+      border-radius: 8px; padding: 2.8mm 3.2mm; margin-top: 3mm; color: #E2E8F0; font-size: 7.1pt; line-height: 1.45;
+    }
+    .p6-channels strong { color: var(--gold-light); display: block; font-size: 7.4pt; margin-bottom: 0.8mm; text-transform: uppercase; letter-spacing: 0.06em; }
+    .p6-bottom { text-align: right; padding-top: 3mm; }
+    .p6-brand-row { display: inline-flex; align-items: center; gap: 2.5mm; margin-bottom: 1mm; }
+    .p6-brand-row img { height: 10mm; width: auto; }
+    .p6-bottom .brand-end { font-family: 'Playfair Display', serif; font-size: 12pt; font-weight: 700; color: #FFFFFF; }
+    .p6-bottom .year-end { font-family: 'Playfair Display', serif; font-size: 19pt; font-weight: 700; color: var(--gold-light); line-height: 1; margin-bottom: 2.5mm; }
     .wa-pill {
       display: inline-block; background: var(--wa-green); color: #FFFFFF;
       font-size: 8.5pt; font-weight: 800; padding: 2.2mm 4.5mm; border-radius: 8px;
@@ -356,6 +387,7 @@
     <svg class="bg-svg" viewBox="0 0 297 210" preserveAspectRatio="none">
       <rect x="0" y="0" width="99" height="210" fill="#0F2A4A"/>
       <rect x="99" y="0" width="198" height="210" fill="#163B66"/>
+      <rect x="0" y="0" width="297" height="2.2" fill="#C9973E"/>
       <path d="M99,112 C155,126 218,142 252,210 L99,210 Z" fill="#FFFFFF"/>
       <path d="M99,112 C155,126 218,142 252,210" fill="none" stroke="#C9973E" stroke-width="2"/>
     </svg>
@@ -375,8 +407,21 @@
           <div class="srv-item"><strong>6.5. Permisos especiales</strong><span>Autorizaciones en alimentos, salud, educación o transporte.</span></div>
           <div class="srv-item"><strong>6.6. Seguimiento administrativo</strong><span>Revisión de avances, documentos y recordatorios.</span></div>
         </div>
+        <div class="p4-photo-card">
+          <img src="assets/hero_bg.jpg" alt="Asesoría EMPRENDE LEGAL" />
+          <div class="p4-photo-cap">Asesoría legal y administrativa confiable</div>
+        </div>
+        <div class="p4-benefits">
+          <strong>Beneficios de formalizar tu negocio:</strong>
+          • Evita multas y sanciones administrativas.<br />
+          • Accede a créditos y emite comprobantes SUNAT.<br />
+          • Impulsa el crecimiento sostenible de tu marca.
+        </div>
       </div>
-      <div style="font-size:7pt; color:#CBD5E1;">Información basada en fuentes oficiales.</div>
+      <div class="p4-foot">
+        <img src="assets/isotipo_emprende_legal_transparente.png" alt="EMPRENDE LEGAL" />
+        <span>EMPRENDE LEGAL · Fuentes oficiales</span>
+      </div>
     </div>
 
     <!-- PANEL 5: 4 PAQUETES COMERCIALES -->
@@ -406,6 +451,16 @@
             <p>Evaluación y acompañamiento completo en los trámites necesarios.</p>
           </div>
         </div>
+        <div class="p5-features">
+          <div class="p5-feat">
+            <img src="assets/post_01_lanzamiento.jpg" alt="Atención Presencial y Virtual" class="p5-thumb" />
+            <div><strong>Atención Presencial y Virtual</strong><span>Acompañamiento en oficina y por canales digitales en todos los distritos.</span></div>
+          </div>
+          <div class="p5-feat">
+            <img src="assets/post_03_cta.jpg" alt="Entidades Oficiales" class="p5-thumb" />
+            <div><strong>Respaldo en Entidades Oficiales</strong><span>Orientación basada en SUNAT, SUNARP y Ley N.º 28976 de licencias.</span></div>
+          </div>
+        </div>
       </div>
       <div class="p5-note">*Precios referenciales. No incluyen tasas municipales, notariales, registrales ni otros pagos a entidades públicas o privadas.</div>
     </div>
@@ -421,11 +476,19 @@
           <div class="st-row"><div class="st-num">03</div><div><strong>Evaluación de requisitos</strong><span>Trámites, permisos y obligaciones.</span></div></div>
           <div class="st-row"><div class="st-num">04</div><div><strong>Propuesta de servicio</strong><span>Costos, plazos y honorarios claros.</span></div></div>
           <div class="st-row"><div class="st-num">05</div><div><strong>Asesoría y acompañamiento</strong><span>Preparación y presentación documental.</span></div></div>
-          <div class="st-row"><div class="st-num">06</div><div><strong>Seguimiento y entrega</strong><span>Revisión e informe final.</span></div></div>
+          <div class="st-row"><div class="st-num">06</div><div><strong>Seguimiento y entrega</strong><span>Revisión de avance e informe final de obligaciones.</span></div></div>
+        </div>
+        <div class="p6-channels">
+          <strong>Canales de Atención</strong>
+          Web: emprende-legal-web-two.vercel.app<br />
+          Instagram: @emprendelegal.pe · Facebook: Emprende Legal
         </div>
       </div>
       <div class="p6-bottom">
-        <div class="brand-end">EMPRENDE LEGAL</div>
+        <div class="p6-brand-row">
+          <img src="assets/isotipo_emprende_legal_transparente.png" alt="EMPRENDE LEGAL" />
+          <div class="brand-end">EMPRENDE LEGAL</div>
+        </div>
         <div class="year-end">2026</div>
         <a href="https://wa.me/51917464370" target="_blank" rel="noopener" class="wa-pill">WhatsApp: +51 917 464 370</a>
       </div>
