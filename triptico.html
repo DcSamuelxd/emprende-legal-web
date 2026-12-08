@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tríptico Oficial — EMPRENDE LEGAL</title>
+  <link rel="icon" type="image/png" href="assets/isotipo_emprende_legal_transparente.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2A4A;
+      --navy-dark: #071629;
+      --navy-mid: #163B66;
+      --gold: #C9973E;
+      --gold-light: #E5BC68;
+      --slate: #1E293B;
+      --muted: #64748B;
+      --surface: #F8FAFC;
+      --wa-green: #16A34A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #E2E8F0;
+      color: var(--slate);
+      padding: 84px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Floating Toolbar */
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(15, 42, 74, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    }
+    .toolbar-title { color: #FFFFFF; font-weight: 700; font-size: 0.95rem; }
+    .toolbar-title span { color: var(--gold-light); font-weight: 600; margin-left: 8px; font-size: 0.85rem; }
+    .toolbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .t-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+      text-decoration: none; cursor: pointer; border: none; font-family: inherit;
+      transition: transform 0.15s ease;
+    }
+    .t-btn:hover { transform: translateY(-1px); }
+    .t-btn-back { background: rgba(255,255,255,0.12); color: #FFFFFF; }
+    .t-btn-print { background: linear-gradient(135deg, var(--gold), #B6832C); color: #FFFFFF; }
+
+    /* A4 Landscape Sheet */
+    .sheet {
+      width: 297mm;
+      height: 210mm;
+      background: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 22px 55px rgba(15, 42, 74, 0.22);
+      display: grid;
+      grid-template-columns: repeat(3, 99mm);
+    }
+
+    /* Subtle Fold Lines on Screen */
+    .fold-line {
+      position: absolute; top: 0; bottom: 0; width: 1px; z-index: 20;
+      background: repeating-linear-gradient(to bottom, rgba(148,163,184,0.45) 0 4px, transparent 4px 8px);
+      pointer-events: none;
+    }
+    .fold-1 { left: 99mm; }
+    .fold-2 { left: 198mm; }
+
+    .bg-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;
+    }
+
+    .panel {
+      position: relative; z-index: 5;
+      width: 99mm; height: 210mm;
+      padding: 11mm 9mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+    .eyebrow {
+      font-size: 7.5pt; font-weight: 800; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 2mm;
+    }
+
+    /* ================= SHEET 1: CARA EXTERIOR ================= */
+    .hero-circle-wrap {
+      position: absolute;
+      top: -18mm; right: -12mm;
+      width: 126mm; height: 126mm;
+      border-radius: 50%;
+      border: 5px solid var(--gold);
+      overflow: hidden;
+      z-index: 3;
+      box-shadow: 0 12px 32px rgba(15, 42, 74, 0.25);
+      background: var(--navy);
+    }
+    .hero-circle-wrap img.bg-photo {
+      width: 100%; height: 100%; object-fit: cover; opacity: 0.55;
+    }
+    .hero-circle-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(145deg, rgba(15,42,74,0.55), rgba(7,22,41,0.78));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 18mm 14mm 8mm 18mm; text-align: center;
+    }
+    .hero-circle-overlay img.brand-logo {
+      width: 24mm; height: auto; margin-bottom: 2.5mm;
+    }
+    .hero-circle-overlay .brand-name {
+      font-family: 'Playfair Display', serif; font-size: 16pt; font-weight: 700; color: #FFFFFF; letter-spacing: 0.04em;
+    }
+    .hero-circle-overlay .brand-sub {
+      font-size: 9pt; font-weight: 800; letter-spacing: 0.35em; color: var(--gold-light);
+    }
+
+    /* Panel 1 */
+    .p1-top .year-badge {
+      font-family: 'Playfair Display', serif; font-size: 24pt; font-weight: 700;
+      color: var(--navy); line-height: 1; margin-bottom: 4mm;
+    }
+    .p1-list { display: grid; gap: 3.5mm; margin-top: 3mm; }
+    .p1-item { display: flex; align-items: flex-start; gap: 3mm; }
+    .p1-dot {
+      width: 6.5mm; height: 6.5mm; border-radius: 50%; flex-shrink: 0;
+      background: var(--gold); color: #FFFFFF; font-size: 7.5pt; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; margin-top: 0.5mm;
+    }
+    .p1-item strong { display: block; font-size: 8.5pt; color: var(--navy); }
+    .p1-item span { font-size: 7.5pt; color: var(--muted); line-height: 1.35; display: block; }
+
+    .p1-bottom { color: #FFFFFF; padding-top: 8mm; }
+    .p1-bottom h3 { font-family: 'Playfair Display', serif; font-size: 12pt; color: var(--gold-light); margin-bottom: 2mm; }
+    .p1-bottom p { font-size: 7.6pt; color: #E2E8F0; line-height: 1.45; }
+
+    /* Panel 2 */
+    .p2-mid { margin-top: 48mm; }
+    .p2-mid h2 { font-family: 'Playfair Display', serif; font-size: 15pt; color: var(--navy); margin-bottom: 2mm; }
+    .p2-contact { font-size: 8pt; line-height: 1.55; color: var(--slate); margin-bottom: 4mm; }
+    .p2-contact strong { color: var(--navy); }
+    .qr-row { display: flex; gap: 4mm; justify-content: center; margin: 3mm 0 2mm; }
+    .qr-box {
+      background: #FFFFFF; border: 1.5px solid var(--gold); border-radius: 8px;
+      padding: 2mm; text-align: center; width: 32mm;
+      box-shadow: 0 4px 12px rgba(15,42,74,0.12);
+    }
+    .qr-box img { width: 25mm; height: 25mm; display: block; margin: 0 auto 1.5mm; }
+    .qr-box span { font-size: 6.5pt; font-weight: 800; color: var(--navy); text-transform: uppercase; }
+    .p2-ucv {
+      text-align: center; font-size: 6.6pt; color: #CBD5E1; line-height: 1.35;
+      border-top: 1px solid rgba(255,255,255,0.2); padding-top: 2.5mm;
+    }
+    .p2-ucv strong { color: var(--gold-light); }
+
+    /* Panel 3 */
+    .p3-content { margin-top: 102mm; text-align: right; }
+    .p3-content h1 {
+      font-family: 'Playfair Display', serif; font-size: 19pt; color: var(--navy);
+      line-height: 1.12; margin-bottom: 2.5mm;
+    }
+    .p3-content .slogan {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 9pt; color: var(--gold); margin-bottom: 3mm;
+    }
+    .p3-content .desc {
+      font-size: 8pt; color: var(--slate); line-height: 1.45; margin-bottom: 5mm;
+    }
+    .p3-pill {
+      display: inline-block; background: var(--gold); color: var(--navy-dark);
+      font-size: 7.2pt; font-weight: 800; letter-spacing: 0.08em;
+      padding: 2.5mm 5mm; border-radius: 999px; text-transform: uppercase;
+    }
+
+    /* ================= SHEET 2: CARA INTERIOR ================= */
+    .watermark-iso {
+      position: absolute; bottom: -10mm; left: -10mm; width: 58mm; opacity: 0.09; z-index: 2; pointer-events: none;
+    }
+
+    /* Panel 4 */
+    .p4-wrap { color: #FFFFFF; }
+    .p4-wrap h2 { font-family: 'Playfair Display', serif; font-size: 16pt; color: #FFFFFF; margin-bottom: 4mm; }
+    .srv-list { display: grid; gap: 3.2mm; }
+    .srv-item { border-left: 2px solid var(--gold); padding-left: 3mm; }
+    .srv-item strong { display: block; font-size: 8.3pt; color: var(--gold-light); margin-bottom: 0.5mm; }
+    .srv-item span { font-size: 7.4pt; color: #E2E8F0; line-height: 1.35; display: block; }
+
+    /* Panel 5 */
+    .p5-icons { display: flex; justify-content: center; gap: 4mm; margin-bottom: 4mm; }
+    .p5-ico {
+      width: 11mm; height: 11mm; border-radius: 50%; background: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .p5-ico svg { width: 5.5mm; height: 5.5mm; stroke: var(--navy); }
+    .p5-title { font-family: 'Playfair Display', serif; font-size: 14.5pt; color: #FFFFFF; text-align: center; margin-bottom: 4mm; }
+    .pkg-stack { display: grid; gap: 2.8mm; }
+    .pkg-card {
+      background: #FFFFFF; border-radius: 8px; padding: 2.8mm 3.5mm;
+      box-shadow: 0 4px 12px rgba(15, 42, 74, 0.1);
+      border: 1px solid #E2E8F0;
+    }
+    .pkg-card.star { border: 1.5px solid var(--gold); background: #FFFDF7; }
+    .pkg-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8mm; }
+    .pkg-top strong { font-size: 8.5pt; color: var(--navy); }
+    .pkg-price {
+      background: var(--gold); color: var(--navy-dark); font-family: 'Playfair Display', serif;
+      font-weight: 700; font-size: 9.5pt; padding: 0.5mm 2.5mm; border-radius: 6px;
+    }
+    .pkg-card p { font-size: 7.2pt; color: var(--muted); line-height: 1.32; }
+    .p5-note { font-size: 6.5pt; color: var(--muted); font-style: italic; line-height: 1.3; text-align: center; }
+
+    /* Panel 6 */
+    .p6-head h2 { font-family: 'Playfair Display', serif; font-size: 15pt; color: #FFFFFF; margin-bottom: 4mm; }
+    .steps-list { display: grid; gap: 2.8mm; }
+    .st-row { display: flex; align-items: flex-start; gap: 2.8mm; }
+    .st-num {
+      font-family: 'Playfair Display', serif; font-size: 11pt; font-weight: 700;
+      color: var(--gold-light); line-height: 1.1; width: 6mm; flex-shrink: 0;
+    }
+    .st-row strong { display: block; font-size: 8.2pt; color: #FFFFFF; }
+    .st-row span { font-size: 7.2pt; color: #CBD5E1; line-height: 1.32; display: block; }
+
+    .p6-bottom { text-align: right; padding-top: 4mm; }
+    .p6-bottom .brand-end { font-family: 'Playfair Display', serif; font-size: 12pt; font-weight: 700; color: var(--navy); }
+    .p6-bottom .year-end { font-family: 'Playfair Display', serif; font-size: 19pt; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 2.5mm; }
+    .wa-pill {
+      display: inline-block; background: var(--wa-green); color: #FFFFFF;
+      font-size: 8.5pt; font-weight: 800; padding: 2.2mm 4.5mm; border-radius: 8px;
+      text-decoration: none;
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 0; }
+      body { background: #FFFFFF; padding: 0; gap: 0; }
+      .toolbar, .fold-line { display: none !important; }
+      .sheet { box-shadow: none; page-break-after: always; break-after: page; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-title">EMPRENDE LEGAL <span>· Tríptico Oficial (A4 Horizontal)</span></div>
+    <div class="toolbar-actions">
+      <a href="index.html" class="t-btn t-btn-back">← Volver a la web</a>
+      <button onclick="window.print()" class="t-btn t-btn-print">Imprimir / Guardar PDF</button>
+    </div>
+  </div>
+
+  <!-- ================= HOJA 1: CARA EXTERIOR ================= -->
+  <div class="sheet">
+    <div class="fold-line fold-1"></div>
+    <div class="fold-line fold-2"></div>
+
+    <!-- Curva continua SVG en los 3 paneles -->
+    <svg class="bg-svg" viewBox="0 0 297 210" preserveAspectRatio="none">
+      <path d="M0,45 C22,125 95,155 198,175 C242,184 275,195 297,210 L0,210 Z" fill="#0F2A4A"/>
+      <path d="M0,45 C22,125 95,155 198,175 C242,184 275,195 297,210" fill="none" stroke="#C9973E" stroke-width="2.2"/>
+    </svg>
+
+    <!-- Gran fotografía circular con aro dorado -->
+    <div class="hero-circle-wrap">
+      <img src="assets/hero_bg.jpg" alt="Asesoría EMPRENDE LEGAL" class="bg-photo" />
+      <div class="hero-circle-overlay">
+        <img src="assets/isotipo_emprende_legal_transparente.png" alt="Logo EMPRENDE LEGAL" class="brand-logo" />
+        <div class="brand-name">EMPRENDE</div>
+        <div class="brand-sub">LEGAL</div>
+      </div>
+    </div>
+
+    <!-- PANEL 1: SOLAPA INTERIOR -->
+    <div class="panel">
+      <div class="p1-top">
+        <div class="eyebrow">EMPRENDE LEGAL</div>
+        <div class="year-badge">2026</div>
+        <div class="p1-list">
+          <div class="p1-item">
+            <div class="p1-dot">✓</div>
+            <div><strong>Presencial y virtual</strong><span>Atención en todo el Perú.</span></div>
+          </div>
+          <div class="p1-item">
+            <div class="p1-dot">S/</div>
+            <div><strong>Precios transparentes</strong><span>Paquetes desde S/ 40.</span></div>
+          </div>
+          <div class="p1-item">
+            <div class="p1-dot">⚖</div>
+            <div><strong>Fuentes oficiales</strong><span>SUNAT, SUNARP y municipios.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="p1-bottom">
+        <h3>¿A quiénes ayudamos?</h3>
+        <p>Emprendedores, bodegas, minimarkets, restaurantes, cafeterías, comerciantes de mercados, ventas por Internet y trabajadores independientes.</p>
+      </div>
+    </div>
+
+    <!-- PANEL 2: CONTRAPORTADA -->
+    <div class="panel">
+      <div class="p2-mid">
+        <div class="eyebrow">Contacto Directo</div>
+        <h2>¡Da el primer paso hoy!</h2>
+        <div class="p2-contact">
+          <strong>WhatsApp:</strong> +51 917 464 370<br />
+          <strong>Web:</strong> emprende-legal-web-two.vercel.app<br />
+          <strong>Instagram:</strong> @emprendelegal.pe<br />
+          <strong>Facebook:</strong> Emprende Legal
+        </div>
+        <div class="qr-row">
+          <div class="qr-box">
+            <img src="assets/qr_web.png" alt="QR Web Oficial" />
+            <span>Web Oficial</span>
+          </div>
+          <div class="qr-box">
+            <img src="assets/qr_whatsapp.png" alt="QR WhatsApp" />
+            <span>WhatsApp</span>
+          </div>
+        </div>
+      </div>
+      <div class="p2-ucv">
+        <strong>UNIVERSIDAD CÉSAR VALLEJO</strong><br />
+        Facultad de Derecho y Ciencias Políticas · Derecho Administrativo · Ciclo V · Sede Ate · 2026
+      </div>
+    </div>
+
+    <!-- PANEL 3: PORTADA -->
+    <div class="panel">
+      <div></div>
+      <div class="p3-content">
+        <div class="eyebrow">Asesoría en Formalización</div>
+        <h1>FORMALIZA TU NEGOCIO</h1>
+        <div class="slogan">“Formaliza tu negocio, protege tu futuro y emprende con seguridad.”</div>
+        <p class="desc">Asesoría legal y administrativa clara, económica y personalizada para pequeños negocios en el Perú.</p>
+        <span class="p3-pill">Presencial y Virtual · Perú</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HOJA 2: CARA INTERIOR ================= -->
+  <div class="sheet">
+    <div class="fold-line fold-1"></div>
+    <div class="fold-line fold-2"></div>
+
+    <!-- Curva orgánica continua SVG en los 3 paneles -->
+    <svg class="bg-svg" viewBox="0 0 297 210" preserveAspectRatio="none">
+      <rect x="0" y="0" width="99" height="210" fill="#0F2A4A"/>
+      <rect x="99" y="0" width="198" height="210" fill="#163B66"/>
+      <path d="M99,112 C155,126 218,142 252,210 L99,210 Z" fill="#FFFFFF"/>
+      <path d="M99,112 C155,126 218,142 252,210" fill="none" stroke="#C9973E" stroke-width="2"/>
+    </svg>
+
+    <img src="assets/isotipo_emprende_legal_transparente.png" alt="" class="watermark-iso" />
+
+    <!-- PANEL 4: 6 SERVICIOS -->
+    <div class="panel p4-wrap">
+      <div>
+        <div class="eyebrow" style="color:var(--gold-light)">Nuestros Servicios</div>
+        <h2>6 soluciones integrales</h2>
+        <div class="srv-list">
+          <div class="srv-item"><strong>6.1. Asesoría para obtener el RUC</strong><span>Requisitos e inscripción ante SUNAT, Clave SOL y actualización.</span></div>
+          <div class="srv-item"><strong>6.2. Formalización y constitución</strong><span>Persona natural con negocio o persona jurídica e inscripción registral.</span></div>
+          <div class="srv-item"><strong>6.3. Licencias municipales</strong><span>Licencia de funcionamiento, zonificación y seguridad.</span></div>
+          <div class="srv-item"><strong>6.4. Orientación tributaria básica</strong><span>Nuevo RUS, Régimen Especial, MYPE Tributario y General.</span></div>
+          <div class="srv-item"><strong>6.5. Permisos especiales</strong><span>Autorizaciones en alimentos, salud, educación o transporte.</span></div>
+          <div class="srv-item"><strong>6.6. Seguimiento administrativo</strong><span>Revisión de avances, documentos y recordatorios.</span></div>
+        </div>
+      </div>
+      <div style="font-size:7pt; color:#CBD5E1;">Información basada en fuentes oficiales.</div>
+    </div>
+
+    <!-- PANEL 5: 4 PAQUETES COMERCIALES -->
+    <div class="panel">
+      <div>
+        <div class="p5-icons">
+          <div class="p5-ico"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="p5-ico"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="p5-ico"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        </div>
+        <h2 class="p5-title">Paquetes Comerciales</h2>
+        <div class="pkg-stack">
+          <div class="pkg-card">
+            <div class="pkg-top"><strong>Emprendedor básico</strong><span class="pkg-price">S/ 40</span></div>
+            <p>Diagnóstico y orientación inicial para tu negocio.</p>
+          </div>
+          <div class="pkg-card">
+            <div class="pkg-top"><strong>Emprendedor formal</strong><span class="pkg-price">S/ 90</span></div>
+            <p>Orientación sobre RUC, Clave SOL y régimen tributario.</p>
+          </div>
+          <div class="pkg-card">
+            <div class="pkg-top"><strong>Negocio autorizado</strong><span class="pkg-price">S/ 120</span></div>
+            <p>Orientación sobre licencia municipal y requisitos.</p>
+          </div>
+          <div class="pkg-card star">
+            <div class="pkg-top"><strong>Formalización integral</strong><span class="pkg-price">S/ 200</span></div>
+            <p>Evaluación y acompañamiento completo en los trámites necesarios.</p>
+          </div>
+        </div>
+      </div>
+      <div class="p5-note">*Precios referenciales. No incluyen tasas municipales, notariales, registrales ni otros pagos a entidades públicas o privadas.</div>
+    </div>
+
+    <!-- PANEL 6: 6 PASOS + CIERRE -->
+    <div class="panel">
+      <div class="p6-head">
+        <div class="eyebrow" style="color:var(--gold-light)">Metodología</div>
+        <h2>Proceso en 6 pasos</h2>
+        <div class="steps-list">
+          <div class="st-row"><div class="st-num">01</div><div><strong>Primer contacto</strong><span>WhatsApp, redes o presencial.</span></div></div>
+          <div class="st-row"><div class="st-num">02</div><div><strong>Diagnóstico del negocio</strong><span>Actividad, ubicación y situación.</span></div></div>
+          <div class="st-row"><div class="st-num">03</div><div><strong>Evaluación de requisitos</strong><span>Trámites, permisos y obligaciones.</span></div></div>
+          <div class="st-row"><div class="st-num">04</div><div><strong>Propuesta de servicio</strong><span>Costos, plazos y honorarios claros.</span></div></div>
+          <div class="st-row"><div class="st-num">05</div><div><strong>Asesoría y acompañamiento</strong><span>Preparación y presentación documental.</span></div></div>
+          <div class="st-row"><div class="st-num">06</div><div><strong>Seguimiento y entrega</strong><span>Revisión e informe final.</span></div></div>
+        </div>
+      </div>
+      <div class="p6-bottom">
+        <div class="brand-end">EMPRENDE LEGAL</div>
+        <div class="year-end">2026</div>
+        <a href="https://wa.me/51917464370" target="_blank" rel="noopener" class="wa-pill">WhatsApp: +51 917 464 370</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
