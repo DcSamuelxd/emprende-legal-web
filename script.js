@@ -129,4 +129,45 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   });
+
+  // 7. Subtle Hero Background Parallax
+  const heroBg = document.getElementById('heroBg');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (heroBg && !reduceMotion) {
+    window.addEventListener('scroll', () => {
+      if (window.innerWidth > 720 && window.scrollY < 700) {
+        heroBg.style.transform = `scale(1.06) translateY(${window.scrollY * 0.14}px)`;
+      }
+    }, { passive: true });
+  }
+
+  // 8. Campaign Gallery Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+  document.querySelectorAll('.gallery-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      if (lightbox && lightboxImg) {
+        lightboxImg.src = card.dataset.img || '';
+        lightboxImg.alt = card.dataset.alt || '';
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      }
+    });
+  });
+  const closeLightbox = () => {
+    if (lightbox) {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+  };
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
 });

@@ -38,6 +38,7 @@
 
   <!-- Hero -->
   <section class="hero" id="inicio">
+    <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="reveal visible">
         <span class="badge">Atención presencial y virtual · Perú</span>
@@ -252,8 +253,34 @@
     </div>
   </section>
 
+  <!-- Nuestras Campañas -->
+  <section id="campanas" class="bg-surface">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Redes Sociales</span>
+        <h2>Nuestras Campañas</h2>
+        <p>Haz clic en cualquier pieza gráfica para ampliarla.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-card reveal" data-img="assets/post_01_lanzamiento.jpg" data-alt="Lanzamiento EMPRENDE LEGAL">
+          <img src="assets/post_01_lanzamiento.jpg" alt="Lanzamiento EMPRENDE LEGAL" loading="lazy" />
+        </div>
+        <div class="gallery-card reveal" data-img="assets/post_02_paquetes.jpg" data-alt="Paquetes de formalización EMPRENDE LEGAL">
+          <img src="assets/post_02_paquetes.jpg" alt="Paquetes de formalización EMPRENDE LEGAL" loading="lazy" />
+        </div>
+        <div class="gallery-card reveal" data-img="assets/post_03_cta.jpg" data-alt="Formaliza tu negocio hoy EMPRENDE LEGAL">
+          <img src="assets/post_03_cta.jpg" alt="Formaliza tu negocio hoy EMPRENDE LEGAL" loading="lazy" />
+        </div>
+      </div>
+      <div class="social-cta-row reveal">
+        <a href="https://www.instagram.com/emprendelegal.pe?gwpx=YjVuZDd6andqaHk%3D&utm_source=qr" target="_blank" rel="noopener" class="btn btn-navy-outline">Seguir en Instagram</a>
+        <a href="https://www.facebook.com/share/1KFsC2Td2e/?mibextid=wwXIfr" target="_blank" rel="noopener" class="btn btn-navy-outline">Visitar Facebook</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Informe Digital -->
-  <section id="informe" class="bg-surface">
+  <section id="informe">
     <div class="container">
       <div class="report-banner reveal">
         <div>
@@ -289,6 +316,12 @@
       </div>
     </div>
   </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
 
   <!-- Floating WhatsApp -->
   <a href="https://wa.me/51917464370?text=Hola%20EMPRENDE%20LEGAL%2C%20deseo%20informaci%C3%B3n." target="_blank" rel="noopener" class="wa-float" aria-label="Contactar por WhatsApp">
