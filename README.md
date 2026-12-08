@@ -8,6 +8,6 @@ Maqueta web funcional lista para desplegar en **GitHub + Vercel** con certificad
 3. Deja la configuración por defecto (es un sitio estático sin build step) y haz clic en **Deploy**.
 
 ## Personalización rápida
-- **WhatsApp:** Configurado con `+51 975 631 515` (`https://wa.me/51975631515`).
+- **WhatsApp:** Configurado con `+51 917 464 370` (`https://wa.me/51917464370`).
 - **Redes sociales:** En `index.html` (sección footer), actualiza los enlaces de Instagram y Facebook cuando crees los perfiles oficiales.
 - **Informe digital:** El botón de descarga apunta a `assets/informe_emprende_legal.pdf`.

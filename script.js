@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
         recTitle.textContent = pkg.title;
         recPrice.textContent = pkg.price;
         recDesc.textContent = pkg.desc;
-        recWa.href = `https://wa.me/51975631515?text=${encodeURIComponent(pkg.waText)}`;
+        recWa.href = `https://wa.me/51917464370?text=${encodeURIComponent(pkg.waText)}`;
       }
     });
   });
