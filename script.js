@@ -170,4 +170,85 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLightbox();
   });
+
+  // 9. Interactive WhatsApp Bot
+  const botWindow = document.getElementById('botWindow');
+  const botLauncher = document.getElementById('botLauncher');
+  const botClose = document.getElementById('botClose');
+  const botMessages = document.getElementById('botMessages');
+  const botForm = document.getElementById('botForm');
+  const botInput = document.getElementById('botInput');
+
+  const botData = {
+    paquetes: {
+      q: '¿Qué paquetes y precios tienen?',
+      a: 'Tenemos 4 paquetes: Emprendedor básico (S/ 40), Emprendedor formal (S/ 90), Negocio autorizado (S/ 120) y Formalización integral (S/ 200). *No incluyen tasas municipales, notariales ni registrales.',
+      wa: 'Hola EMPRENDE LEGAL, quiero información sobre sus paquetes y precios.'
+    },
+    ruc: {
+      q: '¿Cómo puedo sacar mi RUC y Clave SOL?',
+      a: 'Te orientamos en todos los requisitos ante SUNAT, obtención de Clave SOL, actualización de datos y elección del régimen tributario ideal (Nuevo RUS, RER, MYPE o General).',
+      wa: 'Hola EMPRENDE LEGAL, necesito asesoría para sacar mi RUC y Clave SOL.'
+    },
+    licencia: {
+      q: '¿Qué necesito para mi licencia municipal?',
+      a: 'Verificamos la zonificación de tu local, las condiciones de seguridad exigibles (Ley N.º 28976) y te acompañamos en la preparación de requisitos.',
+      wa: 'Hola EMPRENDE LEGAL, necesito orientación sobre licencia municipal de funcionamiento.'
+    },
+    modalidad: {
+      q: '¿Atienden de forma presencial o virtual?',
+      a: 'Atendemos en ambas modalidades: presencial en oficina y virtual por WhatsApp y canales digitales para emprendedores de cualquier distrito.',
+      wa: 'Hola EMPRENDE LEGAL, deseo agendar una asesoría (presencial o virtual).'
+    },
+    integral: {
+      q: '¿Qué incluye el paquete Formalización Integral (S/ 200)?',
+      a: 'Incluye evaluación completa del negocio y acompañamiento integral en todos los trámites necesarios (RUC, régimen, constitución/licencia y seguimiento).',
+      wa: 'Hola EMPRENDE LEGAL, me interesa contratar el paquete Formalización integral (S/ 200).'
+    },
+    asesor: {
+      q: 'Quiero hablar directamente con un asesor',
+      a: '¡Con gusto! Haz clic abajo para chatear directamente con nuestro equipo por WhatsApp.',
+      wa: 'Hola EMPRENDE LEGAL, deseo hablar con un asesor para formalizar mi negocio.'
+    }
+  };
+
+  const toggleBot = (forceState) => {
+    if (!botWindow) return;
+    const isOpen = typeof forceState === 'boolean' ? forceState : !botWindow.classList.contains('open');
+    botWindow.classList.toggle('open', isOpen);
+    botWindow.setAttribute('aria-hidden', String(!isOpen));
+  };
+
+  if (botLauncher) botLauncher.addEventListener('click', () => toggleBot());
+  if (botClose) botClose.addEventListener('click', () => toggleBot(false));
+
+  document.querySelectorAll('.bot-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const item = botData[chip.dataset.q];
+      if (!item || !botMessages) return;
+
+      const userDiv = document.createElement('div');
+      userDiv.className = 'msg-user';
+      userDiv.textContent = item.q;
+      botMessages.appendChild(userDiv);
+
+      const botDiv = document.createElement('div');
+      botDiv.className = 'msg-bot';
+      const waUrl = `https://wa.me/51917464370?text=${encodeURIComponent(item.wa)}`;
+      botDiv.innerHTML = `${item.a}<br><a href="${waUrl}" target="_blank" rel="noopener" class="bot-wa-link">Continuar por WhatsApp</a>`;
+      botMessages.appendChild(botDiv);
+      botMessages.scrollTop = botMessages.scrollHeight;
+    });
+  });
+
+  if (botForm && botInput) {
+    botForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = botInput.value.trim();
+      if (!text) return;
+      const waUrl = `https://wa.me/51917464370?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener');
+      botInput.value = '';
+    });
+  }
 });
